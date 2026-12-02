@@ -37,12 +37,30 @@ struct CardView: View {
                 Text("This card cannot be turned over.")
             }
              
-            // Turns the card face up. The button is off when the card cannot be turned over.
-            Button("Turn Over") {
-                card.isFaceUp = true
+            // The buttons, side by side.
+            HStack(spacing: 16) {
+             
+                // Turns the card face up. The button is off when the card cannot be turned over.
+                Button("Turn Over") {
+                    card.isFaceUp = true
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!card.canBeTurnedOver)
+             
+                // Turns the card face down again, the way the game does when two cards do not match.
+                Button("Turn Face Down") {
+                    card.isFaceUp = false
+                }
+                .buttonStyle(.bordered)
+                .disabled(!card.isFaceUp || card.isMatched)
+             
+                // Marks the card as matched, the way the game does when a pair is found.
+                Button("Match It") {
+                    card.isMatched = true
+                }
+                .buttonStyle(.bordered)
+                .disabled(!card.isFaceUp || card.isMatched)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(!card.canBeTurnedOver)
         }
         .padding()
     }
